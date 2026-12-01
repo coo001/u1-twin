@@ -1,5 +1,7 @@
 # U1 Twin
 
+[![Linux tests](https://github.com/coo001/u1-twin/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/coo001/u1-twin/actions/workflows/test.yml) · [Demo and reports](https://coo001.github.io/u1-twin/)
+
 Test your Snapmaker U1 app without touching a printer.
 
 U1 Twin stands in for Klippy. Snapmaker's own `u1-moonraker` connects to it over the same Unix
