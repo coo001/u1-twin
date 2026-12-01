@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Upload a G-code file, start a simulated print, and test your U1 app against Snapmaker's Moonraker API.">
+<title>U1 Twin · Snapmaker U1 app testing</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #101820;
+    --panel: #17232b;
+    --line: #34464d;
+    --text: #eff8f4;
+    --muted: #b6c9c6;
+    --accent: #acf0cd;
+    --warn: #ffd49d;
+    --mono: ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box }
+  html { scroll-padding-top: 1rem }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, sans-serif }
+  a { color: var(--accent); text-underline-offset: .22em }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px }
+  .wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto }
+  header { border-bottom: 1px solid var(--line) }
+  header .wrap, footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.25rem }
+  nav { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; font-size: .94rem }
+  nav a, .brand { text-decoration: none }
+  nav a:hover, .brand:hover { text-decoration: underline }
+  .brand { color: var(--text); font-weight: 750; white-space: nowrap }
+  .hero { display: grid; grid-template-columns: 1fr minmax(0, 1fr); align-items: center; gap: 3rem; padding-block: 4rem 2.5rem }
+  .eyebrow { color: var(--accent); font: .86rem/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase }
+  h1 { margin: .5rem 0 1rem; font-size: clamp(3.4rem, 7.6vw, 6.8rem); letter-spacing: -.075em; line-height: .99 }
+  h2 { margin: 0 0 1rem; font-size: clamp(1.7rem, 4vw, 2.45rem); line-height: 1.15; letter-spacing: -.035em }
+  h3 { margin: 0 0 .4rem; font-size: 1.12rem }
+  p { margin: 0 0 1rem }
+  .lead { color: var(--muted); max-width: 34rem; font-size: clamp(1.1rem, 2vw, 1.31rem) }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.15rem; margin-top: 1.6rem }
+  .button { display: inline-block; border-radius: .45rem; padding: .68rem 1.05rem; background: var(--accent); color: #122728; font-weight: 750; text-decoration: none }
+  .button:hover { background: #caf8df }
+  .hero-art { position: relative; aspect-ratio: 1.24; overflow: hidden; border: 1px solid var(--line); border-radius: .8rem; background: #14252c }
+  .hero-art img { position: absolute; width: 211%; max-width: none; right: -1%; top: -20% }
+  .notice { margin: 0; padding: .9rem 1.15rem; border-left: 3px solid var(--warn); background: #252622; color: var(--muted) }
+  .notice strong { color: var(--warn) }
+  section { margin-block: 3.6rem }
+  .route { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: .8rem; margin: 0; padding: 0; list-style: none }
+  .route li, .card { border: 1px solid var(--line); background: var(--panel); border-radius: .65rem; padding: .85rem 1.15rem }
+  .route li:nth-child(even) { padding: 0; border: 0; background: transparent; color: var(--accent) }
+  .route li:last-child { border-color: #609884 }
+  .route span, .caption { display: block; color: var(--muted); font-size: .9rem }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem }
+  .card p:last-child { margin-bottom: 0 }
+  .card strong { color: var(--accent) }
+  video { display: block; width: min(100%, 60rem); height: auto; background: #0a1219; border: 1px solid var(--line); border-radius: .65rem }
+  .tools { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem }
+  code, pre { font-family: var(--mono); font-size: .88em }
+  pre { margin: 1rem 0; padding: 1rem 1.15rem; overflow: auto; background: #0a1219; color: #d7e9e4; border: 1px solid var(--line); border-radius: .6rem }
+  pre code { font-size: 1em }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem }
+  @media (max-width: 760px) {
+    .wrap { width: calc(100% - 36px) }
+    .hero { grid-template-columns: 1fr; gap: 1.4rem; padding-block: 2.8rem 1.5rem }
+    .hero-art { width: min(100%, 32rem) }
+    .route { grid-template-columns: 1fr; gap: .45rem }
+    .route li:nth-child(even) { justify-self: center; transform: rotate(90deg) }
+  }
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr }
+    header .wrap { align-items: start }
+    nav { justify-content: end; gap: .4rem .8rem }
+  }
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">U1 Twin</a>
+    <nav aria-label="On this page">
+      <a href="#run">Run locally</a>
+      <a href="#checks">Test results</a>
+      <a href="#record">Record a U1</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Snapmaker U1 app testing</p>
+      <h1>U1 Twin</h1>
+      <p class="lead">Test your printer app without a printer. Upload a G-code file, start a simulated print, and see how your app responds to progress, runout or a shutdown.</p>
+      <div class="actions">
+        <a class="button" href="#run">Run locally</a>
+        <a href="#demo">Watch the runout demo</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="project-cover.png" width="1280" height="760" alt="Illustration of four simulated toolheads above a build plate" style="height:auto">
+    </div>
+  </div>
+  <p class="notice"><strong>Physical U1 validation is pending.</strong> Printer states come from public firmware source. Print timings and temperatures are simulated.</p>
+
+  <section aria-labelledby="flow">
+    <h2 id="flow">How your app connects</h2>
+    <ol class="route" aria-label="API request path">
+      <li><b>Your app</b><span>Dashboard, farm tool or script</span></li>
+      <li aria-hidden="true">→</li>
+      <li><b>u1-moonraker</b><span>Snapmaker’s API code · ed7b375</span></li>
+      <li aria-hidden="true">→</li>
+      <li><b>U1 Twin</b><span>Simulated Klippy over a Unix socket</span></li>
+    </ol>
+  </section>
+
+  <section id="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title">When the e2 filament runs out</h2>
+    <video width="1280" height="720" controls preload="metadata" muted playsinline
+           aria-label="U1 Print Hub runout demo with on-screen captions">
+      <source src="runout-demo.mp4" type="video/mp4">
+    </video>
+    <p class="caption" style="margin-top:1rem">Silent captures from U1 Print Hub 2.47.11 on macOS. The dashboard shows progress before the simulated e2 runout, then Paused. After Cancel is confirmed in the dashboard, the card returns to Idle and the Hub API reports <code>cancelled</code>. <a href="runout-demo.gif">Short GIF</a></p>
+  </section>
+
+  <section id="checks" aria-labelledby="results">
+    <h2 id="results">What passed on the twin</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>U1 Print Hub 2.47.11</h3>
+        <p><strong>23 of 23 checks.</strong> Send and start, tool mapping, progress, pause, resume, runout, cancel and restart.</p>
+        <p class="tools"><a href="compat_u1hub.html">API test report</a><a href="compat_u1hub_snapmaker.html">With Snapmaker components</a></p>
+      </article>
+      <article class="card">
+        <h3>Moontop 0.2.2</h3>
+        <p><strong>8 of 8 checks.</strong> Upload a file, start a nested upload, and read printer state through completion.</p>
+        <p><a href="compat_moontop.html">CLI test report</a></p>
+      </article>
+    </div>
+    <p class="caption" style="margin-top:1rem">Measured on macOS with u1-moonraker ed7b375. The Moontop checks use its CLI.</p>
+  </section>
+
+  <section id="run" aria-labelledby="run-title">
+    <h2 id="run-title">Run a simulated printer</h2>
+    <p>On Ubuntu with Python 3.12, install the prerequisites and start from the U1 Twin repository.</p>
+    <pre><code>sudo apt-get install git python3-venv libsodium-dev
+bash tools/run-linux.sh --trace</code></pre>
+    <p>Point your app at <code>http://127.0.0.1:7125</code>, then upload and start a job. Add <code>--on-start filament_runout</code> or <code>--on-start klippy_shutdown</code> to run those scenarios.</p>
+    <p class="caption">The twin simulates print status and control. Motion planning, camera streams, and cloud services are outside this release.</p>
+  </section>
+
+  <section id="record" aria-labelledby="record-title">
+    <h2 id="record-title">Help check a real U1</h2>
+    <p>A read-only status recording lets us compare what the twin reports with what the printer reports.</p>
+    <pre><code>python -m u1twin record http://&lt;your-printer-ip&gt;:7125 --seconds 120 --out my_u1.jsonl</code></pre>
+    <p class="caption">The recorder polls four status endpoints and subscribes to websocket status. It filters common identifier fields before writing. Review the entire file before sharing it.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>U1 Twin · GPL-3.0 · Built with AI coding assistance</span>
+    <a href="value_sources.html">Firmware value sources</a>
+  </div>
+</footer>
+</body>
+</html>

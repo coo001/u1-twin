@@ -1,0 +1,48 @@
+name: Linux tests
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  twin:
+    name: Moonraker and U1 Twin
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      U1_TWIN_PYTHON: python3.12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsodium-dev
+      - name: Full suite with native Linux dependencies
+        run: bash tools/run-linux.sh --check
+
+  klippy:
+    name: Real Klippy and Linux-process MCU
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libffi-dev
+      - name: Fetch pinned u1-klipper
+        run: |
+          git clone https://github.com/Snapmaker/u1-klipper.git "$RUNNER_TEMP/u1-klipper"
+          git -C "$RUNNER_TEMP/u1-klipper" checkout 7ac453b50fe6779b2ec0b759038a17da5e6d671d
+      - name: Build and probe real Klippy with a Linux MCU
+        run: bash tools/probe-klippy-linux.sh "$RUNNER_TEMP/u1-klipper" python3.12

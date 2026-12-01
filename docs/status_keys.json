@@ -1,0 +1,403 @@
+{
+ "klippy/configfile.py": [
+  "config",
+  "save_config_pending",
+  "save_config_pending_items",
+  "settings",
+  "warnings"
+ ],
+ "klippy/exception_manager.py": [
+  "exceptions"
+ ],
+ "klippy/extras/adc_current_sensor.py": [
+  "adc_reference",
+  "current",
+  "scale",
+  "sense_resistor",
+  "voltage_offset"
+ ],
+ "klippy/extras/aht10.py": [
+  "humidity",
+  "temperature"
+ ],
+ "klippy/extras/angle.py": [
+  "temperature"
+ ],
+ "klippy/extras/auto_screws_tilt_adjust.py": [
+  "adjust_tolerance",
+  "base_point1",
+  "base_point2",
+  "base_point3",
+  "base_point4",
+  "current_point",
+  "max_z",
+  "min_z",
+  "need_adjusted_z",
+  "probe_after_delay",
+  "probe_step",
+  "screw_adjust_threshold",
+  "screw_order",
+  "target_z"
+ ],
+ "klippy/extras/bed_screws.py": [
+  "accepted_screws",
+  "current_screw",
+  "is_active",
+  "state"
+ ],
+ "klippy/extras/bme280.py": [
+  "pressure",
+  "temperature"
+ ],
+ "klippy/extras/display/menu.py": [
+  "cols",
+  "rows",
+  "running",
+  "timeout"
+ ],
+ "klippy/extras/display_status.py": [
+  "message",
+  "progress"
+ ],
+ "klippy/extras/ds18b20.py": [
+  "temperature"
+ ],
+ "klippy/extras/endstop_phase.py": [
+  "last_home",
+  "mcu_position",
+  "phase",
+  "phases"
+ ],
+ "klippy/extras/exclude_object.py": [
+  "current_object",
+  "excluded_objects",
+  "in_excluded_region",
+  "objects"
+ ],
+ "klippy/extras/extruder_calibration.py": [
+  "err_msg",
+  "probe_index",
+  "probe_total",
+  "results",
+  "state",
+  "y_calibration_results"
+ ],
+ "klippy/extras/fan.py": [
+  "rpm",
+  "speed"
+ ],
+ "klippy/extras/filament_detect.py": [
+  "config",
+  "info",
+  "state"
+ ],
+ "klippy/extras/filament_entangle_detect.py": [
+  "detect_factor"
+ ],
+ "klippy/extras/filament_feed.py": [
+  "channel_action_state",
+  "channel_error",
+  "channel_error_state",
+  "channel_state",
+  "disable_auto",
+  "filament_detected",
+  "module_exist"
+ ],
+ "klippy/extras/filament_feed_fac_test.py": [
+  "input_state",
+  "output_state",
+  "rpm",
+  "state"
+ ],
+ "klippy/extras/filament_switch_sensor.py": [
+  "enabled",
+  "filament_detected"
+ ],
+ "klippy/extras/firmware_retraction.py": [
+  "retract_length",
+  "retract_speed",
+  "unretract_extra_length",
+  "unretract_speed"
+ ],
+ "klippy/extras/gcode_button.py": [
+  "state"
+ ],
+ "klippy/extras/gcode_move.py": [
+  "absolute_coordinates",
+  "absolute_extrude",
+  "extrude_factor",
+  "gcode_position",
+  "homing_origin",
+  "position",
+  "speed",
+  "speed_factor"
+ ],
+ "klippy/extras/hall_filament_width_sensor.py": [
+  "Diameter",
+  "Raw",
+  "is_active"
+ ],
+ "klippy/extras/heaters.py": [
+  "available_heaters",
+  "available_monitors",
+  "available_sensors",
+  "power",
+  "target",
+  "temperature"
+ ],
+ "klippy/extras/homing_precise_corexy.py": [
+  "c_a_full_phase",
+  "c_b_full_phase",
+  "calibrated_origin",
+  "use_calibration_origin"
+ ],
+ "klippy/extras/htu21d.py": [
+  "humidity",
+  "temperature"
+ ],
+ "klippy/extras/idle_timeout.py": [
+  "printing_time",
+  "state"
+ ],
+ "klippy/extras/led.py": [
+  "color_data"
+ ],
+ "klippy/extras/lm75.py": [
+  "temperature"
+ ],
+ "klippy/extras/machine_state_manager.py": [
+  "action_code",
+  "main_state"
+ ],
+ "klippy/extras/mqtt.py": [
+  "connected"
+ ],
+ "klippy/extras/output_pin.py": [
+  "value"
+ ],
+ "klippy/extras/palette2.py": [
+  "is_splicing",
+  "ping",
+  "remaining_load_length"
+ ],
+ "klippy/extras/pause_resume.py": [
+  "is_paused"
+ ],
+ "klippy/extras/power_loss_check.py": [
+  "duty_percent",
+  "high_level_tick",
+  "initialized",
+  "low_level_tick",
+  "power_loss_flag",
+  "voltage_type"
+ ],
+ "klippy/extras/print_stats.py": [
+  "current_layer",
+  "exception",
+  "filament_used",
+  "filename",
+  "info",
+  "message",
+  "print_duration",
+  "state",
+  "total_duration",
+  "total_layer"
+ ],
+ "klippy/extras/probe.py": [
+  "last_query",
+  "last_z_result",
+  "name"
+ ],
+ "klippy/extras/probe_inductance_coil.py": [
+  "bed_plate_check",
+  "calibration_step",
+  "is_prehoming",
+  "last_query",
+  "last_z_result",
+  "name",
+  "status"
+ ],
+ "klippy/extras/purifier.py": [
+  "critical_chamber_temp",
+  "delay",
+  "desired_chamber_temp",
+  "exhaust_fan",
+  "inner_fan",
+  "inner_fan_rpm",
+  "inner_fan_work_time",
+  "mode",
+  "power_det_value",
+  "power_detected",
+  "rpm",
+  "speed",
+  "speed_threshold"
+ ],
+ "klippy/extras/purifier_factory.py": [
+  "extra_fan_rpm",
+  "extra_fan_speed",
+  "fan_rpm",
+  "fan_speed",
+  "fan_state",
+  "power_det_value",
+  "power_detected",
+  "rpm"
+ ],
+ "klippy/extras/pwm_cycle_time.py": [
+  "value"
+ ],
+ "klippy/extras/pwm_tool.py": [
+  "value"
+ ],
+ "klippy/extras/query_endstops.py": [
+  "last_query"
+ ],
+ "klippy/extras/resonance_tester.py": [
+  "state"
+ ],
+ "klippy/extras/save_variables.py": [
+  "variables"
+ ],
+ "klippy/extras/screws_tilt_adjust.py": [
+  "error",
+  "max_deviation",
+  "results"
+ ],
+ "klippy/extras/sensor_accelerometer_identify.py": [
+  "sensor"
+ ],
+ "klippy/extras/servo.py": [
+  "value"
+ ],
+ "klippy/extras/sht3x.py": [
+  "humidity",
+  "temperature"
+ ],
+ "klippy/extras/statistics.py": [
+  "cputime",
+  "memavail",
+  "sysload"
+ ],
+ "klippy/extras/stepper_enable.py": [
+  "steppers"
+ ],
+ "klippy/extras/temperature_combined.py": [
+  "temperature"
+ ],
+ "klippy/extras/temperature_host.py": [
+  "temperature"
+ ],
+ "klippy/extras/temperature_sensor.py": [
+  "measured_max_temp",
+  "measured_min_temp",
+  "temperature"
+ ],
+ "klippy/extras/timelapse.py": [
+  "is_active"
+ ],
+ "klippy/extras/tmc.py": [
+  "drv_status",
+  "hold_current",
+  "mcu_phase_offset",
+  "phase_offset_position",
+  "run_current",
+  "temperature"
+ ],
+ "klippy/extras/virtual_sdcard.py": [
+  "file_path",
+  "file_position",
+  "file_size",
+  "is_active",
+  "pl_env_valid",
+  "progress"
+ ],
+ "klippy/extras/z_thermal_adjust.py": [
+  "current_z_adjust",
+  "enabled",
+  "measured_max_temp",
+  "measured_min_temp",
+  "temperature",
+  "z_adjust_ref_temperature"
+ ],
+ "klippy/extras/z_tilt.py": [
+  "applied"
+ ],
+ "klippy/gcode.py": [
+  "commands"
+ ],
+ "klippy/kinematics/cartesian.py": [
+  "axis_maximum",
+  "axis_minimum",
+  "homed_axes"
+ ],
+ "klippy/kinematics/corexy.py": [
+  "axis_maximum",
+  "axis_minimum",
+  "homed_axes"
+ ],
+ "klippy/kinematics/corexz.py": [
+  "axis_maximum",
+  "axis_minimum",
+  "homed_axes"
+ ],
+ "klippy/kinematics/delta.py": [
+  "axis_maximum",
+  "axis_minimum",
+  "cone_start_z",
+  "homed_axes"
+ ],
+ "klippy/kinematics/deltesian.py": [
+  "axis_maximum",
+  "axis_minimum",
+  "homed_axes"
+ ],
+ "klippy/kinematics/extruder.py": [
+  "motion_queue",
+  "pressure_advance",
+  "smooth_time"
+ ],
+ "klippy/kinematics/hybrid_corexy.py": [
+  "axis_maximum",
+  "axis_minimum",
+  "homed_axes"
+ ],
+ "klippy/kinematics/hybrid_corexz.py": [
+  "axis_maximum",
+  "axis_minimum",
+  "homed_axes"
+ ],
+ "klippy/kinematics/none.py": [
+  "axis_maximum",
+  "axis_minimum",
+  "homed_axes"
+ ],
+ "klippy/kinematics/polar.py": [
+  "axis_maximum",
+  "axis_minimum",
+  "homed_axes"
+ ],
+ "klippy/kinematics/rotary_delta.py": [
+  "axis_maximum",
+  "axis_minimum",
+  "homed_axes"
+ ],
+ "klippy/kinematics/winch.py": [
+  "axis_maximum",
+  "axis_minimum",
+  "homed_axes"
+ ],
+ "klippy/toolhead.py": [
+  "estimated_print_time",
+  "extruder",
+  "max_accel",
+  "max_velocity",
+  "minimum_cruise_ratio",
+  "position",
+  "print_time",
+  "square_corner_velocity",
+  "stalls"
+ ],
+ "klippy/webhooks.py": [
+  "state",
+  "state_message"
+ ]
+}
