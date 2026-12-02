@@ -89,13 +89,17 @@ The recorded Mac tests used an existing Python 3.14 environment.
     git clone https://github.com/Snapmaker/u1-moonraker.git
     git -C u1-moonraker checkout ed7b3752a9a938c87ee086f3b7b21a9352a2a0c9
     python3.12 -m venv mrvenv
-    mrvenv/bin/python -m pip install ./u1-moonraker 'httpx==0.29.0'
+    mrvenv/bin/python -m pip install ./u1-moonraker 'httpx==0.29.0' pynacl
     mrvenv/bin/python -m u1twin up --scenario idle --moonraker ./u1-moonraker --shim ./shim --trace
 
 Point your app at `http://127.0.0.1:7125`.
 
 - `--snapmaker` also loads Snapmaker's `snapmakercloud`, `mqtt` and `zeroconf` components.
   Its MQTT broker address points at an unused local port.
+- `--extra-conf FILE` appends FILE to the generated `moonraker.conf` as is, for example
+  `[notifier]` blocks. Braces in it need no escaping.
+- On macOS the `libnacl` stand-in in `shim/` imports `nacl`, so `pynacl` must be installed
+  in the Moonraker venv (included in the command above).
 - `--trace` writes `<data>/calls.md` on exit with observed HTTP requests and statuses,
   WebSocket RPCs and the calls received by the simulated Klippy.
 

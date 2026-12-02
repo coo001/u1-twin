@@ -38,7 +38,7 @@ port: {mqtt_port}
 """
 
 
-def prepare_data_dir(data, port, snapmaker=False, mqtt_port=18883):
+def prepare_data_dir(data, port, snapmaker=False, mqtt_port=18883, extra_conf=None):
     for d in ("config/snapmaker", "logs", "comms", "gcodes"):
         os.makedirs(os.path.join(data, d), exist_ok=True)
     uds = os.path.join(data, "comms", "klippy.sock")
@@ -47,6 +47,10 @@ def prepare_data_dir(data, port, snapmaker=False, mqtt_port=18883):
         f.write(CONF.format(port=port, uds=uds))
         if snapmaker:
             f.write(SNAPMAKER_CONF.format(mqtt_port=mqtt_port))
+        if extra_conf:
+            # appended verbatim (no str.format), so notifier templates keep single braces
+            with open(extra_conf) as extra:
+                f.write("\n" + extra.read())
     sn = os.path.join(data, ".lava.sn")
     if snapmaker and not os.path.exists(sn):
         with open(sn, "w") as f:
@@ -131,7 +135,7 @@ def start_moonraker(moonraker_dir, data, conf, python=sys.executable, shim=None,
 
 
 async def _up(args):
-    uds, conf = prepare_data_dir(args.data, args.port, args.snapmaker)
+    uds, conf = prepare_data_dir(args.data, args.port, args.snapmaker, extra_conf=args.extra_conf)
     if args.replay:
         first, steps = recorder.load(args.replay)
         state = PrinterState(first, gcodes_path=os.path.join(args.data, "gcodes"))
@@ -179,6 +183,7 @@ def main(argv=None):
     up.add_argument("--shim", help="extra import path (macOS: stand-ins for inotify_simple, libnacl)")
     up.add_argument("--snapmaker", action="store_true",
                     help="also load Snapmaker's snapmakercloud, mqtt and zeroconf components")
+    up.add_argument("--extra-conf", help="file appended verbatim to moonraker.conf (e.g. [notifier] blocks)")
     up.add_argument("--trace", action="store_true",
                     help="log every call an app makes and write <data>/calls.md on exit")
     rec = sub.add_parser("record", help="read-only recording of a physical U1")
